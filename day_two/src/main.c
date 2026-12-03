@@ -59,31 +59,119 @@ int main(void)
 	instructions = line;
     }
  
-    number_of_instructions_t ins = {0};
-    
+    int ins[6] = {0};
+
     for (unsigned int i = 0; i <= strlen(instructions) - 1; i++) {
-        if (instructions[i] == 'r') { ins.rs++; }
-        if (instructions[i] == 'o') { ins.os++; }
-        if (instructions[i] == 'y') { ins.ys++; }
-        if (instructions[i] == 'g') { ins.gs++; }
-        if (instructions[i] == 'b') { ins.bs++; }
-        if (instructions[i] == 'v') { ins.vs++; }
+    	switch (instructions[i]) {
+		case 'r':
+			ins[0]++;
+			break;
+		case 'o':
+			ins[1]++;
+			break;
+		case 'y':
+			ins[2]++;
+			break;
+		case 'g':
+			ins[3]++;
+			break;
+		case 'b':
+			ins[4]++;
+			break;
+		case 'v':
+			ins[5]++;
+			break;
+		default:
+			break;
+	}
     }
 
-    printf("Number of each: r: %d o: %d y: %d g: %d b: %d v: %d\n", ins.rs, ins.os, ins.ys, ins.gs, ins.bs, ins.vs);
+    printf("Number of each: r: %d o: %d y: %d g: %d b: %d v: %d\n", ins[0], ins[1], ins[2], ins[3], ins[4], ins[5]);
+    int total = 0;
+    for (int i = 0; i < 6; i++) {
+    	total += ins[i];
+    }
 
+    char *sorted_ins = malloc(total + 1);
+    if (sorted_ins == NULL) {
+        perror("malloc");
+        exit(EXIT_FAILURE);
+    }
 
-    int total_steps = -1;
-    int position    = -1;
+    int index = 0;
+    for (int i = 6; i > 0; i--) {
+	int count = ins[i % 6];
+    	char c;
+	if (count > 0) {
+	    switch (i % 6) {
+	        case 0:
+		    c = 'r';
+		    break;
+		case 1:
+		    c = 'o';
+		    break;
+		case 2:
+		    c = 'y';
+		    break;
+		case 3:
+		    c = 'g';
+		    break;
+		case 4:
+		    c = 'b';
+		    break;
+		case 5:
+		    c = 'v';
+		    break;
+		default:
+		    break;
+	    }
+
+	    while (count > 0) {
+	    	sorted_ins[index] = c;
+		index++;
+		count--;
+	    }
+	}
+    }
+    sorted_ins[total] = '\0';
+
+    printf("Sorted input: %s\n", sorted_ins);
+
+    int total_steps = 0;
+    int position    = 0;
     
     for (unsigned int i = 0; i <= strlen(instructions) - 1; i++) {
     	int steps = exec_instruction(instructions[i], position, waypoints);	
-
-	position    += steps;
-	total_steps += steps;
+	
+	if (steps == -1) {
+	    printf("The attempted execution of an instruction attempted wasn't found in the file and -1 was returned.");
+	} else {	
+	    position    += steps;
+	    total_steps += steps;
+	}
     }
 
     printf("A robot with that program would travel a total distance of %d\n", total_steps);
+
+    total_steps = 0;
+    position    = 0;
+    
+    for (unsigned int i = 0; i <= strlen(sorted_ins) - 1; i++) {
+    	int steps = exec_instruction(sorted_ins[i], position, waypoints);	
+	
+	if (steps == -1) {
+	    printf("The attempted execution of an instruction attempted wasn't found in the file and -1 was returned.");
+	} else {	
+	    position    += steps;
+	    total_steps += steps;
+	}
+    }
+
+    printf("Part 2: A robot with the sorted program would travel a total distance of %d\n", total_steps);
+
+       
+
+    free(sorted_ins);
 
     fclose(fp);
     if (line)

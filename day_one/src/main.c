@@ -3,9 +3,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-// This is an inefficient way to solve the problem, but I needed to practice my C writing, using structs, arrays, for- and while loops.
+// This is a reasonably efficient way to solve the problem, but my primary goal was to practice my C writing, using structs, arrays, for- and while loops.
 // The most prominent bug I encountered was:
-// - Not initializing the array to = {0}, so garbage values were left and ran with, returning some rather interesting results.
+// - Not initializing the array, so garbage values were left and ran with, returning some rather interesting results.
 
 typedef struct {
     int a;

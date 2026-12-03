@@ -1,0 +1,18 @@
+CFLAGS = -Wall -Wextra
+
+VPATH = src
+
+all: main
+
+main: main.o
+
+run: main
+	@./main
+
+watch:
+	@find src -type f | entr -c make run
+
+clean:
+	@$(RM) main *.o
+
+.PHONY: all run clean watch

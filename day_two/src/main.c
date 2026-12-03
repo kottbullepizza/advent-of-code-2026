@@ -3,15 +3,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-typedef struct {
-    int rs;
-    int os;
-    int ys;
-    int gs;
-    int bs;
-    int vs;
-} number_of_instructions_t;
-
 /*
  * Returns number of steps the program takes from the current position
  * Returns -1, if for some reason the instruction doesn't exist in waypoints
@@ -144,7 +135,7 @@ int main(void)
     	int steps = exec_instruction(instructions[i], position, waypoints);	
 	
 	if (steps == -1) {
-	    printf("The attempted execution of an instruction attempted wasn't found in the file and -1 was returned.");
+	    printf("The attempted execution of an instruction wasn't found in the file and -1 was returned.");
 	} else {	
 	    position    += steps;
 	    total_steps += steps;
@@ -160,7 +151,7 @@ int main(void)
     	int steps = exec_instruction(sorted_ins[i], position, waypoints);	
 	
 	if (steps == -1) {
-	    printf("The attempted execution of an instruction attempted wasn't found in the file and -1 was returned.");
+	    printf("The attempted execution of an instruction wasn't found in the file and -1 was returned.");
 	} else {	
 	    position    += steps;
 	    total_steps += steps;
@@ -169,7 +160,6 @@ int main(void)
 
     printf("Part 2: A robot with the sorted program would travel a total distance of %d\n", total_steps);
 
-       
 
     free(sorted_ins);
 

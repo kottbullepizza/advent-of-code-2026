@@ -36,37 +36,48 @@ bool ins_produces_bar(char *instructions, char *barcode) {
     full_ins[bar_len] = '\0';
 
     bool are_equal = ins_equals_bar(full_ins, barcode);
-    if(strcmp(instructions, "rgb") == 0) {
-        printf("Instruction: %s Barcode: %s\n", instructions, barcode);
-    }
 
     free(full_ins);
 
     return are_equal;
 }
 
-// a helper to determine the minimum amount of instructions for a gives barcode
-int min_ins(char *barcode) {
-    int base = strlen(BARCODE_COLORS);
-    char candidate[MAX_BARCODE_LEN + 1];
+// recursive helper for creating all candidates, and testing each for production of barcode
+bool fill_and_test(char *candidate, char *barcode, int pos, int len) {
+    if (pos == len) {
+        candidate[len] = '\0';
+        return ins_produces_bar(candidate, barcode);
+    }
 
-    long long iterations = 1;
-    for (int l = 1; l <= MAX_BARCODE_LEN; l++) { // iterate over all lengths
-        iterations *= base;
-        for (long long n = 0; n < iterations; n++) { // iterate over all strings for that length
-            long long m = n;
-            for (int pos = 0; pos < l; pos++) { // iterate over all the positions, to insert colors
-                candidate[pos] = BARCODE_COLORS[m % base];
-                m /= base;
-            }
-            candidate[l] = '\0';
-            // if (strlen(candidate) < 4) printf("Current candidate: %s\n", candidate);
-            if(ins_produces_bar(candidate, barcode)) {
-                printf("Barcode %s requires %d instructions, using: %s\n", barcode, l, candidate);
-                return l;
-            }
+    if (barcode[pos] != '?') { // non wild-card
+        candidate[pos] = barcode[pos];
+        return fill_and_test(candidate, barcode, pos + 1, len);
+    }
+
+    for (int c = 0; c < strlen(BARCODE_COLORS); c++) {
+        candidate[pos] = BARCODE_COLORS[c];
+        if (fill_and_test(candidate, barcode, pos + 1, len)) {
+            return true;
         }
     }
+
+    return false;
+}
+
+// a helper to determine the minimum amount of instructions for a given barcode
+int min_ins(char *barcode) {
+    int bar_len = strlen(barcode);
+    char *candidate = malloc(bar_len + 1);
+
+    for (int l = 1; l <= bar_len; l++) { // iterate over all lengths
+        if (fill_and_test(candidate, barcode, 0, l)) {
+            printf("Barcode %s requires %d instructions, using: %s\n", barcode, l, candidate);
+            free(candidate);
+            return l;
+        }
+    }
+
+    free(candidate);
     return -1;
 }
 
@@ -107,7 +118,7 @@ int main(void)
     }
 
     printf("Total required instructions: %d\n", total_ins);
-    printf("Total chars for entire file (except 'newline and endline chars'): %d", total_chars);
+    printf("Total chars for entire file (except 'newline and endline chars'): %d\n", total_chars);
 
     rewind(fp);
     char looong_ins[total_chars + 1];

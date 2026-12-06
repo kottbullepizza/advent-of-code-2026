@@ -4,6 +4,10 @@
 #include <string.h>
 #include "dynamic_array.h"
 
+// This one took a lot of time for me, almost 6 hours in total: 5 for part 1, 45 minutes for part 2. Not that the task itself was particularly difficult,
+// but rather that writing the data structures, helper-functions, loops etc. just took a lot of time
+// Once part 1 was solved it took very little time to solve part 2
+
 bool iswhitespace(char c) {
     return (c == ' ' || c == '\t' || c == '\n' || c == '\r');
 }
@@ -195,41 +199,65 @@ int main(void)
         printf("Buttons contains %d items.\n", (int)buttons.length);
 
         dynamic_array_t nums = {0};
+        dynamic_array_t vals_to_try = {0};
+        da_append(&vals_to_try, 0);
+
         int display = 0;
         button_t *btns = buttons.buttons;
 
-        for (int fst = 0; fst < buttons.length; fst++) {
+        
+        for (int fst = 0; fst < (int)buttons.length; fst++) {
             
             int cp_a = click_btn(display, btns[fst]);
             if (!da_contains(&nums, cp_a)) {
                 da_append(&nums, cp_a);
-                printf("Found unfound value: %d\n", cp_a);
+                //printf("Found unfound value: %d\n", cp_a);
             }
 
-            for (int snd = 0; snd < buttons.length; snd++) {
+            for (int snd = 0; snd < (int)buttons.length; snd++) {
 
                 int cp_b = click_btn(cp_a, btns[snd]);
                 if (!da_contains(&nums, cp_b)) {
                     da_append(&nums, cp_b);
-                    printf("Found unfound value: %d\n", cp_b);
+                    //printf("Found unfound value: %d\n", cp_b);
                 }
 
-                for (int trd = 0; trd < buttons.length; trd++) {
+                for (int trd = 0; trd < (int)buttons.length; trd++) {
                     
                     int cp_c = click_btn(cp_b, btns[trd]);
                     //printf("Value: %d\n", cp_c);
                     if (!da_contains(&nums, cp_c)) {
                         da_append(&nums, cp_c);
-                        printf("Found unfound value: %d\n", cp_c);
+                        //printf("Found unfound value: %d\n", cp_c);
                     }
                 }
             }
         }
 
-        printf("The sum of all unique numbers reachable by pressing up to 3 buttons: %d\n", da_sum(&nums));
+        printf("Number of unique numbers by pressing up to 3 buttons found: %d\n", (int)nums.length);
+        printf("Part 1: The sum of all unique numbers reachable by pressing up to 3 buttons: %d\n", da_sum(&nums));
+        nums.length = 0;
 
+        while (vals_to_try.length > 0) {
+            int val = da_pop(&vals_to_try);
+            
+            for (int i = 0; i < (int)buttons.length; i++) {
+                int w = click_btn(val, btns[i]);
+                if (w < 10000 && !da_contains(&nums, w)) {
+                    da_append(&nums, w);
+                    //printf("Found unfound value: %d\n", w);
+                    da_append(&vals_to_try, w);
+                }
+            }
+        }
+
+        printf("Number of unique numbers by reachable in any number of button presses: %d\n", (int)nums.length);
+        printf("Part 2: The sum of every number reachable in any number of button presses: %d\n", da_sum(&nums));
+
+        nums.length = 0;
         buttons.length = 0; // reset buttons
         da_free(&nums);
+        da_free(&vals_to_try);
     }
     
     dba_free(&buttons);

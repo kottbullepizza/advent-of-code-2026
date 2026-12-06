@@ -75,7 +75,7 @@ int da_pop(dynamic_array_t *arr) {
 
 // Checks whether the array contains a given item
 bool da_contains(dynamic_array_t *arr, int item) {
-    for (int i = 0; i < arr->length; i++) {
+    for (int i = 0; i < (int)arr->length; i++) {
         if (arr->numbers[i] == item) {
             return true;
         }
@@ -86,7 +86,7 @@ bool da_contains(dynamic_array_t *arr, int item) {
 // Sums the values in the array and returns it
 int da_sum(dynamic_array_t *arr) {
     int sum = 0;
-    for (int i = 0; i < arr->length; i++) {
+    for (int i = 0; i < (int)arr->length; i++) {
         sum += arr->numbers[i];
     }
     return sum;

@@ -1,4 +1,5 @@
-CFLAGS = -Wall -Wextra
+CFLAGS = -Wall -Wextra -g -fsanitize=address,undefined
+LDFLAGS = -fsanitize=address,undefined
 
 VPATH = src
 

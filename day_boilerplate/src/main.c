@@ -22,7 +22,7 @@ int main(void)
         line[strcspn(line, "\n")] = '\0'; // strips '\n'
 
         printf("Retrieved line of length %zu:\n", read);
-        printf("%s", line);
+        printf("%s\n", line);
     }
 
     fclose(fp);

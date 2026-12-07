@@ -5,7 +5,9 @@ VPATH = src
 
 all: main
 
-main: main.o
+main: main.o node.o
+
+main.o node.o: node.h
 
 run: main
 	@./main

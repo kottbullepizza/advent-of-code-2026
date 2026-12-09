@@ -249,6 +249,11 @@ int main(void)
 
     printf("Shovel coords are: x: %d y: %d\n", shovel_coord.x, shovel_coord.y);
 
+    // find where the KBH is specified
+    int x_index     = locate(all_ins, pos, "KBH");
+    coord_t x_coord = get_coord(all_ins, pos, x_index);
+
+    printf("KBH coords are: x: %d y: %d\n", x_coord.x, x_coord.y);
 
     fclose(fp);
     if (line)
